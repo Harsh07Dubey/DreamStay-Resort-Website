@@ -1,0 +1,273 @@
+🏨 DreamStay Resort Project Overview
+
+Your project is a mini full-stack web application that allows users to:
+
+Browse resort rooms
+
+Book rooms with validation
+
+Contact the resort via a form
+
+Sign up & log in (saved locally using JSON files, simulating a database)
+
+🗂️ Project Folder Structure Explained
+📁 assets/
+
+Contains all frontend (client-side) resources like CSS, JavaScript, and data.
+
+1. assets/css/style.css
+
+This is your main stylesheet.
+
+Handles layout, colors, buttons, fonts, spacing, and responsiveness.
+
+Connected in every .html page using:
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+
+📌 Purpose: Gives your site a consistent look (headers, forms, buttons, etc.)
+
+2. assets/js/validation.js
+
+Handles client-side form validation — checks before sending data to PHP.
+
+Used in:
+
+booking.html → validates booking fields
+
+signup.html → validates name, email, password
+
+contact.html → validates contact form input
+
+💡 Example checks:
+
+Email format validation
+
+Empty field detection
+
+Date comparison for check-in/check-out
+
+Guest number limit
+
+Shows red/green message feedback
+
+📌 Connected via:
+
+<script src="assets/js/validation.js"></script>
+
+3. assets/js/main.js
+
+Controls site interactivity and automation (front-end scripting).
+
+Handles:
+
+Loading rooms dynamically from assets/data/rooms.json
+
+Updating payable amount in booking form
+
+Scroll fade-in animations
+
+Active page highlighting in navigation
+
+📌 Connected in all pages (after validation.js):
+
+<script src="assets/js/main.js"></script>
+
+4. assets/data/rooms.json
+
+Stores room data in JSON format.
+
+Contains room details like:
+
+[
+  {
+    "name": "Deluxe Room",
+    "price": 3999,
+    "desc": "A cozy room with modern amenities.",
+    "image": "assets/images/deluxe.jpg"
+  }
+]
+
+
+main.js fetches this file dynamically and shows rooms in rooms.html.
+
+📌 Purpose: Acts as a local “database” for rooms (instead of MySQL).
+
+📁 php/
+
+This folder handles backend logic (server-side) —
+where data is processed and saved using PHP and JSON (simulating a database).
+
+5. php/bookroom.php
+
+Handles booking form submission from booking.html.
+
+Validates inputs again on the server side.
+
+Saves each booking in bookings.json.
+
+💾 Example saved data:
+
+[
+  {
+    "name": "Harsh Dubey",
+    "email": "harsh@example.com",
+    "roomType": "Deluxe Room",
+    "guests": "2",
+    "checkin": "2025-11-12",
+    "checkout": "2025-11-14"
+  }
+]
+
+
+📌 Connected through form:
+
+<form action="php/bookroom.php" method="POST">
+
+6. php/contactForm.php
+
+Receives messages from the contact form on contact.html.
+
+Saves them in a file (like contact.json or bookings.json depending on setup).
+
+Displays a thank-you message on successful submission.
+
+📌 Connected through:
+
+<form action="php/contactForm.php" method="POST">
+
+7. php/signup.php
+
+Handles new user registrations.
+
+Checks if email already exists in users.json.
+
+Saves new user data in JSON with a hashed password for security.
+
+💾 Example:
+
+[
+  {
+    "name": "Harsh Dubey",
+    "email": "harshdubey@gmail.com",
+    "password": "$2y$10$.....hashed....."
+  }
+]
+
+
+📌 Connected via:
+
+<form action="php/signup.php" method="POST">
+
+8. php/login.php
+
+Handles login form submission.
+
+Reads users.json → verifies entered email and password.
+
+If matched → shows success message / redirects to homepage.
+
+📌 Connected via:
+
+<form action="php/login.php" method="POST">
+
+9. php/bookings.json
+
+Stores all booking entries made from the “Book Now” form.
+
+10. php/users.json
+
+Stores all registered users’ info.
+
+📌 Both files act as local databases using JSON format (no MySQL needed).
+
+📄 HTML Pages (Frontend UI)
+11. index.html
+
+Home page of the website.
+
+Displays the resort name, banner, intro, and “Book Now” button.
+
+12. rooms.html
+
+Displays available rooms (loaded dynamically from rooms.json using main.js).
+
+Each room links to the booking page.
+
+13. booking.html
+
+Booking form where users select room type, dates, and guests.
+
+Connected to:
+
+validation.js (for checking inputs)
+
+main.js (for calculating payable amount)
+
+bookroom.php (for saving booking)
+
+14. contact.html
+
+Contact form page for messages or inquiries.
+
+Uses PHP backend (contactForm.php) to store messages.
+
+15. login.html
+
+User login page.
+
+Uses login.php for verifying credentials from users.json.
+
+16. signup.html
+
+Registration page.
+
+Uses signup.php to create new accounts in users.json.
+
+📄 structure.txt
+
+Likely your project summary file —
+describing all folders, file names, and connections (used for documentation).
+
+⚙️ How Everything Connects
+
+Here’s your data flow:
+
+HTML (Frontend Form)
+   ↓
+validation.js (Client-side validation)
+   ↓
+PHP Script (Server-side processing)
+   ↓
+JSON File (Data saved locally)
+
+
+Example for Booking:
+
+booking.html → validation.js → bookroom.php → bookings.json
+
+
+Example for Signup:
+
+signup.html → validation.js → signup.php → users.json
+
+
+Example for Contact:
+
+contact.html → validation.js → contactForm.php → contact.json
+
+🌐 Final Notes
+
+✅ Frontend (User Side)
+HTML + CSS + JS → Controls design, interactivity, and validation.
+
+✅ Backend (Server Side)
+PHP + JSON → Stores all data and manages logic (like login/signup/bookings).
+
+✅ No MySQL Required
+Everything is saved in JSON files (lightweight database substitute).
+
+✅ Project Type:
+→ Full stack mini web project (HTML, CSS, JS, PHP, JSON)
+→ Suitable for “Form Handling”, “AJAX/JSON Handling”, and “Web Validation” experiments.

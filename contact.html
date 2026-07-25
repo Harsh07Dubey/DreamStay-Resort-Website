@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | DreamStay Resort</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="logo">DreamStay</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Contact Section ===== -->
+  <section class="booking-section">
+    <h1>Contact Us</h1>
+    <form action="php/contactForm.php" method="POST" onsubmit="return validateContactForm()">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Response Area -->
+    <div id="responseMessage"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 DreamStay Resort | All Rights Reserved</p>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Optional: simple JS form validation for contact form
+    function validateContactForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const response = document.getElementById("responseMessage");
+
+      response.innerHTML = "";
+      response.style.color = "";
+
+      if (!name || !email || !message) {
+        response.style.color = "red";
+        response.innerHTML = "⚠️ Please fill all fields before submitting.";
+        return false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        response.style.color = "red";
+        response.innerHTML = "❌ Please enter a valid email address.";
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</body>
+</html>

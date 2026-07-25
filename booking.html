@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay | DreamStay Resort</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="logo">DreamStay</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="booking.html" class="active">Book Now</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Booking Form Section ===== -->
+  <section class="booking-section">
+    <h1>Book Your Stay</h1>
+
+    <form id="bookingForm" method="POST" action="php/bookroom.php" onsubmit="return handleBooking(event)">
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="checkin">Check-in Date:</label>
+        <input type="date" id="checkin" name="checkin" required>
+      </div>
+
+      <div class="form-group">
+        <label for="checkout">Check-out Date:</label>
+        <input type="date" id="checkout" name="checkout" required>
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Number of Guests:</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" placeholder="Enter number of guests" required>
+      </div>
+
+      <div class="form-group">
+        <label>Room Type:</label>
+        <select id="roomType" name="roomType" onchange="updatePrice()">
+          <option value="">Select Room Type</option>
+          <option value="Deluxe Room">Deluxe Room</option>
+          <option value="Luxury Suite">Luxury Suite</option>
+          <option value="Family Room">Family Room</option>
+          <option value="Executive Room">Executive Room</option>
+          <option value="Ocean View Room">Ocean View Room</option>
+          <option value="Classic Room">Classic Room</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Payable Amount:</label>
+        <input type="text" id="price" readonly placeholder="Amount will appear here">
+      </div>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+
+    <div id="responseMessage"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2025 DreamStay Resort | All Rights Reserved</p>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Inline Confirmation Script -->
+  <script>
+    function handleBooking(event) {
+      event.preventDefault(); // Stop immediate submit
+
+      // Step 1: validate fields using validation.js
+      const valid = validateBookingForm();
+
+      // Step 2: if valid, show confirm popup
+      if (valid) {
+        const userConfirm = confirm("🛎️ Are you sure you want to confirm your booking?");
+        if (userConfirm) {
+          alert("✅ Booking confirmed successfully!");
+          event.target.submit(); // proceed to php
+        } else {
+          alert("❌ Booking cancelled by user.");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
